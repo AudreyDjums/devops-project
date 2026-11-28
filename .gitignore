@@ -21,4 +21,5 @@ npm-debug.log
 # Terraform
 .terraform/
 *.tfstate
-*.tfstate.backup
+*.tfstate.*
+*.tfvars
