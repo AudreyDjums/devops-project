@@ -1,24 +1,61 @@
-
 apiVersion: apps/v1
 kind: Deployment
+
 metadata:
   name: myapp
+  annotations:
+    commit-sha: "202f668e0bdebe49f15a9726cf6a4449373727b1"
+    pipeline-run: "https://github.com/AudreyDjums/devops-project/actions"
+    owner: "Mauranne"
+    ticket: "DEVOPS-001"
+
 spec:
   replicas: 3
+
   selector:
     matchLabels:
       app: myapp
+
   template:
     metadata:
       labels:
         app: myapp
+
     spec:
       containers:
         - name: myapp
-          image: teamspace-audrey:0.3
+          image: ghcr.io/audreydjums/devops-project:202f668e0bdebe49f15a9726cf6a4449373727b1
           imagePullPolicy: IfNotPresent
+
           ports:
-            - containerPort: 8080
+            - containerPort: 3000
+
+          env:
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: myapp-config
+                  key: APP_ENV
+
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: myapp-secret
+                  key: API_KEY
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 15
 
           resources:
             requests:
@@ -27,32 +64,3 @@ spec:
             limits:
               cpu: "250m"
               memory: "128Mi"
-
-          readinessProbe:
-            httpGet:
-              path: /health
-              port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
-
-          livenessProbe:
-            httpGet:
-              path: /health
-              port: 8080
-            initialDelaySeconds: 15
-            periodSeconds: 20
-
-          
-          env:
-            - name: APP_ENV
-              valueFrom:
-                configMapKeyRef:
-                  name: myapp-config
-                  key: APP_ENV
-            
-            - name: API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: myapp-secret
-                  key: API_KEY
-

@@ -1,4 +1,3 @@
-
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
@@ -9,7 +8,7 @@ resources:
 
 replicas:
   - name: myapp
-    count: 2
+    count: 3
 
 labels:
   - pairs:
@@ -19,4 +18,3 @@ labels:
 images:
   - name: teamspace-audrey
     newTag: "0.4"
-

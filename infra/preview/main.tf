@@ -21,6 +21,14 @@ variable "container_port" {
   type = number
 }
 
+variable "owner" {
+  type = string
+}
+
+variable "expires" {
+  type = string
+}
+
 provider "kubernetes" {
   config_path    = pathexpand("~/.kube/config")
   config_context = "kind-devops-lab"
@@ -29,6 +37,7 @@ provider "kubernetes" {
 resource "kubernetes_namespace" "preview" {
   metadata {
     name = "pr-${var.pr_number}"
+
     labels = {
       purpose = "preview"
       pr      = var.pr_number
@@ -46,6 +55,7 @@ resource "kubernetes_deployment" "app" {
 
   spec {
     replicas = 1
+
     selector {
       match_labels = { app = "myapp" }
     }
@@ -88,12 +98,4 @@ resource "kubernetes_service" "app" {
       target_port = var.container_port
     }
   }
-}
-
-variable "owner" {
-  type = string
-}
-
-variable "expires" {
-  type = string
 }
