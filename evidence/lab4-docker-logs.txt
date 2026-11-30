@@ -1,0 +1,4 @@
+﻿Server running on port 3000
+{"timestamp":"2026-11-30T19:44:09.184Z","level":"info","method":"GET","path":"/health","status":200}
+{"timestamp":"2026-11-30T19:44:17.814Z","level":"info","method":"GET","path":"/slow","status":200}
+{"timestamp":"2026-11-30T19:44:46.650Z","level":"info","method":"GET","path":"/metrics","status":200}
