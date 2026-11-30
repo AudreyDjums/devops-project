@@ -1,0 +1,25 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: myapp-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: myapp
+      rules:
+        - alert: HighErrorRate
+          expr: |
+            (
+              sum(rate(http_requests_total{namespace="dev",service="myapp",status=~"5..",route!~"/health|/metrics"}[2m]))
+              /
+              sum(rate(http_requests_total{namespace="dev",service="myapp",route!~"/health|/metrics"}[2m]))
+            ) > 0.10
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Error rate above 10%"
+            description: "The application error rate has exceeded 10% for 2 minutes."
+            runbook: "https://github.com/AudreyDjums/devops-project/blob/main/docs/runbook.md"

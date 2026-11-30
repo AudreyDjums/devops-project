@@ -20,3 +20,7 @@ images:
   - name: teamspace-audrey
     newTag: "0.4"
 
+patches:
+  - path: backend-patch.yaml
+  - path: service-patch.yaml
+

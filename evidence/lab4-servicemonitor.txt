@@ -1,0 +1,25 @@
+﻿apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"monitoring.coreos.com/v1","kind":"ServiceMonitor","metadata":{"annotations":{},"labels":{"release":"monitoring"},"name":"myapp","namespace":"monitoring"},"spec":{"endpoints":[{"interval":"15s","path":"/metrics","port":"http"}],"namespaceSelector":{"matchNames":["dev"]},"selector":{"matchLabels":{"app":"myapp"}}}}
+  creationTimestamp: "2026-11-30T20:45:48Z"
+  generation: 1
+  labels:
+    release: monitoring
+  name: myapp
+  namespace: monitoring
+  resourceVersion: "167920"
+  uid: 1f43bd62-7dbc-4f90-9c80-37c11c874a29
+spec:
+  endpoints:
+  - interval: 15s
+    path: /metrics
+    port: http
+  namespaceSelector:
+    matchNames:
+    - dev
+  selector:
+    matchLabels:
+      app: myapp

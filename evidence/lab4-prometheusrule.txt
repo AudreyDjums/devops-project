@@ -1,0 +1,33 @@
+﻿apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"monitoring.coreos.com/v1","kind":"PrometheusRule","metadata":{"annotations":{},"labels":{"release":"monitoring"},"name":"myapp-alerts","namespace":"monitoring"},"spec":{"groups":[{"name":"myapp","rules":[{"alert":"HighErrorRate","annotations":{"description":"The application error rate has exceeded 10% for 2 minutes.","runbook":"https://github.com/AudreyDjums/devops-project/blob/main/docs/runbook.md","summary":"Error rate above 10%"},"expr":"(\n  sum(rate(http_requests_total{namespace=\"dev\",service=\"myapp\",status=~\"5..\",route!~\"/health|/metrics\"}[2m]))\n  /\n  sum(rate(http_requests_total{namespace=\"dev\",service=\"myapp\",route!~\"/health|/metrics\"}[2m]))\n) \u003e 0.10\n","for":"2m","labels":{"severity":"critical"}}]}]}}
+    prometheus-operator-validated: "true"
+  creationTimestamp: "2026-11-30T21:37:12Z"
+  generation: 1
+  labels:
+    release: monitoring
+  name: myapp-alerts
+  namespace: monitoring
+  resourceVersion: "171933"
+  uid: 36ca7c47-6a41-4e1a-a007-f2d042396222
+spec:
+  groups:
+  - name: myapp
+    rules:
+    - alert: HighErrorRate
+      annotations:
+        description: The application error rate has exceeded 10% for 2 minutes.
+        runbook: https://github.com/AudreyDjums/devops-project/blob/main/docs/runbook.md
+        summary: Error rate above 10%
+      expr: |
+        (
+          sum(rate(http_requests_total{namespace="dev",service="myapp",status=~"5..",route!~"/health|/metrics"}[2m]))
+          /
+          sum(rate(http_requests_total{namespace="dev",service="myapp",route!~"/health|/metrics"}[2m]))
+        ) > 0.10
+      for: 2m
+      labels:
+        severity: critical
