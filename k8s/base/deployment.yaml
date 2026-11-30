@@ -25,6 +25,7 @@ spec:
       containers:
         - name: myapp
           image: ghcr.io/audreydjums/devops-project:202f668e0bdebe49f15a9726cf6a4449373727b1
+          imagePullPolicy: IfNotPresent
 
           ports:
             - containerPort: 3000
@@ -35,6 +36,7 @@ spec:
                 configMapKeyRef:
                   name: myapp-config
                   key: APP_ENV
+
             - name: API_KEY
               valueFrom:
                 secretKeyRef:
@@ -57,8 +59,8 @@ spec:
 
           resources:
             requests:
-              memory: "64Mi"
               cpu: "100m"
+              memory: "64Mi"
             limits:
+              cpu: "250m"
               memory: "128Mi"
-              cpu: "200m"

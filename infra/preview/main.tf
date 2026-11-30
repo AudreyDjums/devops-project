@@ -1,8 +1,10 @@
 terraform {
+  backend "local" {}
+
   required_providers {
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 3.6"
+      version = "~> 2.30"
     }
   }
 }
@@ -15,8 +17,21 @@ variable "image" {
   type = string
 }
 
+variable "container_port" {
+  type = number
+}
+
+variable "owner" {
+  type = string
+}
+
+variable "expires" {
+  type = string
+}
+
 provider "kubernetes" {
-  config_path = "~/.kube/config"
+  config_path    = pathexpand("~/.kube/config")
+  config_context = "kind-devops-lab"
 }
 
 resource "kubernetes_namespace" "preview" {
@@ -26,8 +41,8 @@ resource "kubernetes_namespace" "preview" {
     labels = {
       purpose = "preview"
       pr      = var.pr_number
-      owner   = "mauranne"
-      expires = "7d"
+      owner   = var.owner
+      expires = var.expires
     }
   }
 }
@@ -42,25 +57,24 @@ resource "kubernetes_deployment" "app" {
     replicas = 1
 
     selector {
-      match_labels = {
-        app = "myapp"
-      }
+      match_labels = { app = "myapp" }
     }
 
     template {
       metadata {
-        labels = {
-          app = "myapp"
-        }
+        labels = { app = "myapp" }
       }
 
       spec {
+        automount_service_account_token = false
+
         container {
-          name  = "myapp"
-          image = var.image
+          name              = "myapp"
+          image             = var.image
+          image_pull_policy = "IfNotPresent"
 
           port {
-            container_port = 3000
+            container_port = var.container_port
           }
         }
       }
@@ -75,15 +89,13 @@ resource "kubernetes_service" "app" {
   }
 
   spec {
-    selector = {
-      app = "myapp"
-    }
+    type     = "ClusterIP"
+    selector = { app = "myapp" }
 
     port {
+      name        = "http"
       port        = 80
-      target_port = 3000
+      target_port = var.container_port
     }
-
-    type = "ClusterIP"
   }
 }

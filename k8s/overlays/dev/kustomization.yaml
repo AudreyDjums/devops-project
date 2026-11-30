@@ -10,5 +10,11 @@ replicas:
   - name: myapp
     count: 3
 
-commonLabels:
-  env: dev
+labels:
+  - pairs:
+      env: dev
+    includeSelectors: false
+
+images:
+  - name: teamspace-audrey
+    newTag: "0.4"

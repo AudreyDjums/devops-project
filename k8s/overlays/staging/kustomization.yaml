@@ -8,7 +8,9 @@ resources:
 
 replicas:
   - name: myapp
-    count: 4
+    count: 3
 
-commonLabels:
-  env: staging
+labels:
+  - pairs:
+      env: staging
+    includeSelectors: false

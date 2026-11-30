@@ -14,5 +14,7 @@ images:
   - name: ghcr.io/audreydjums/devops-project
     newTag: "202f668e0bdebe49f15a9726cf6a4449373727b1"
 
-commonLabels:
-  env: prod
+labels:
+  - pairs:
+      env: prod
+    includeSelectors: false

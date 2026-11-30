@@ -7,17 +7,18 @@ terraform {
   }
 }
 
-resource "docker_image" "nginx" {
-  name = var.image
+resource "docker_image" "app" {
+  name         = var.image
+  keep_locally = true
 }
 
 resource "docker_container" "web" {
-  name = "tf-web-${var.env_name}"
-
-  image = docker_image.nginx.image_id
+  name  = "tf-web-${var.env_name}"
+  image = docker_image.app.image_id
 
   ports {
     internal = 80
     external = var.external_port
+    ip       = "127.0.0.1"
   }
 }
